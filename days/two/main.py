@@ -26,12 +26,22 @@ for index_one in range(len(path)):
         distances[current_letter][next_letter] = hop
     distances[current_letter][current_letter] = 6
 
+# Find a more efficient way of finding the next hop.
+# do next_letter_index - current_letter_index if it's negative than add 6.
+positions = { char: index for index, char in enumerate(path) }
+
 with open("../../inputs/two/input.txt", "r", encoding="utf-8") as file:
     total_hops = 0
     current_letter = "r"
     for line in file:
         for letter in line:
-            total_hops += distances[current_letter][letter]
+            if current_letter == letter:
+                total_hops += 6
+            else:
+                distance = positions[letter] - positions[current_letter]
+                if distance < 0:
+                    distance += 6
+                total_hops += distance
             current_letter = letter
 
 print(total_hops)
