@@ -34,3 +34,82 @@ for side_length in range(2, MAX_LINE_LENGTH):
 
 print(total_squares)
     
+"""
+
+Part II
+
+Do the simple brute force solution first.
+Just count all possible squares that could fit in the 2D array
+
+I don't know if this works due to the many orientations the rotated square
+could have.
+
+Maybe I can use the inverse? A square is able to be rotated if the inverse
+points are there. I actually think that's the solution.
+Think about the process of rotating, there's a pattern in how
+you get all the corners and it is repeatable.
+So for each pair of points, try to find the inverse / rotations of each point
+and see if all possible points are present there.
+
+I could also simplify. Take a box. Rotate it and for each rotation check
+if there's a normal square. There would be 8 rotations to check then.
+
+Matching diagonals? Parallel Lines? What's the best way to look at it?
+How about I pair up all points and find the slope. From there, I check if the points 
+are present if it was flipped.
+
+Almost like taking the inverse or mirror in a way.
+
+I don't think the inverse works. A simple counterexample would be if you took the x
+and y intercepts and tried to flip them. It doesn't create a rectangle.
+
+I think x and y intercepts being equal works.
+
+How about I find the side length between two points, and then add it perpendicular to see if 
+the other points exist.
+
+"""
+
+# Store all valid points in a set.
+points = set()
+
+for y in range(len(forest)):
+    for x in range(len(forest[y])):
+        if forest[y][x] == "#":
+            points.add((y, x))
+
+total_squares = 0
+
+for A in points:
+    y2, x2 = A
+
+    for B in points:
+        y1, x1 = B
+
+        # B must come after A.
+        if B <= A:
+            continue
+
+        # Calculate displacement from A to B.
+        dy = y1 - y2
+        dx = x1 - x2
+
+        # Rotate displacement by 90 degrees.
+        perpendicular_dx = -dy
+        perpendicular_dy = dx
+
+        # Calculate the remaining two corners.
+        C = (y2 + perpendicular_dy, x2 + perpendicular_dx)
+        D = (y1 + perpendicular_dy, x1 + perpendicular_dx)
+
+        # Check if the remaining corners exist.
+        if C not in points or D not in points:
+            continue
+
+        # Ensure A is the topmost-leftmost corner.
+        if A != min(A, B, C, D):
+            continue
+
+        total_squares += 1
+
+print(total_squares)
