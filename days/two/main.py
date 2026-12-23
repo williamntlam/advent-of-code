@@ -30,19 +30,44 @@ for index_one in range(len(path)):
 # do next_letter_index - current_letter_index if it's negative than add 6.
 positions = { char: index for index, char in enumerate(path) }
 
+# PART 2
+"""
+Could just rearrange and then count the # of each letter that are
+subsequently the same. If there is  change in letter use the positions above 
+to find the jump.
+"""
+
+# Start at red waypoint.
+# Order flips back and forth actually.
+# roygbv. You basically need to find the farthest letter relative to the 
+# current value.
+
+# ! Precompute greatest distance between waypoints first. 
+# ! Then do computation of hops after.
+
+path = "roygbv"
+count = { char: 0 for _, char in enumerate(path) }
+
 with open("../../inputs/two/input.txt", "r", encoding="utf-8") as file:
-    total_hops = 0
-    current_letter = "r"
     for line in file:
         for letter in line:
-            if current_letter == letter:
-                total_hops += 6
-            else:
-                distance = positions[letter] - positions[current_letter]
-                if distance < 0:
-                    distance += 6
-                total_hops += distance
-            current_letter = letter
+            count[letter] += 1
+
+print(count)
+
+# The key is to start with red, multiply by the number with the length, and then find 
+# the next farthest waypoint by iterating left.
+# can just hardcode the path that maximizes the number of hops.
+best_path = ["r", "v", "b", "g", "y", "o"] 
+total_hops = 0
+
+for waypoint in best_path:
+    if count[waypoint] > 0:
+        if waypoint == "r":
+            total_hops += (count[waypoint]) * 6
+        else:
+            total_hops += (count[waypoint] - 1) * 6
+
+total_hops += 19
 
 print(total_hops)
-
