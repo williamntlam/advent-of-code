@@ -41,15 +41,46 @@ Could I increment from the lowest (1) minimum instruction and see if that works?
 
 """
 
-total_instructions = 0
+def part_one():
+    total_instructions = 0
+    with open("../../inputs/four/input.txt", "r", encoding="utf-8") as file:
+        for line in file:
+            line = line.strip()
+            
+            for k in range(1, len(line) + 1):
+                positions = {} # num -> element
+                invalid_k = False
+                for index, letter in enumerate(line):
+                    if letter == "?":
+                        continue
 
-with open("../../inputs/four/input.txt", "r", encoding="utf-8") as file:
-    for line in file:
-        line = line.strip()
-        for k in range(1, len(line) + 1):
+                    if index % k not in positions:
+                        positions[index % k] = letter
+                    else:
+                        if positions[index % k] != letter:
+                            invalid_k = True
+                            break
+
+                if not invalid_k:
+                    total_instructions += k
+                    break
+
+    print(total_instructions)
+
+def part_two():
+    total_instructions = 0
+
+    with open("../../inputs/four/input.txt", "r", encoding="utf-8") as file:
+        full_line = ""
+        
+        for line in file:
+            line = line.strip()
+            full_line += line
+
+        for k in range(1, len(full_line) + 1):
             positions = {} # num -> element
             invalid_k = False
-            for index, letter in enumerate(line):
+            for index, letter in enumerate(full_line):
                 if letter == "?":
                     continue
 
@@ -61,9 +92,10 @@ with open("../../inputs/four/input.txt", "r", encoding="utf-8") as file:
                         break
 
             if not invalid_k:
-                print(line, "TEST")
-                print(positions, "TEST")
                 total_instructions += k
                 break
 
-print(total_instructions)
+    print(total_instructions)
+
+part_one()
+part_two()
